@@ -192,7 +192,10 @@ dialog p{color:var(--mute)}
   #from,.lg{height:30px}.lg [data-l=mf] svg{height:26px;width:26px}.lg [data-l=curlit] svg{height:25px;width:76px}
   #top .word{padding-top:max(13svh,108px)}.actor img{max-height:calc(100svh - 132px)}
   .actor .fill{width:100%;max-width:none;height:53svh;object-fit:cover}
-  #contact .word{padding-bottom:0}#contact .note{align-items:flex-start;top:auto;bottom:calc(30px + env(safe-area-inset-bottom,0px));flex-direction:column}
+  /* last page: letters take the room that is really left above the text (--nh = height of the text, set below) */
+  #contact{--top:max(11svh,88px)}#contact .word{padding:var(--top) var(--m) 0;align-items:flex-start}#contact .wide{display:block!important}#contact .tall{display:none!important}
+  #contact .word svg{width:min(calc(100vw - 2*var(--m)),calc((100svh - var(--top) - var(--nh,190px) - 56px - 1.4svh - env(safe-area-inset-bottom,0px))/var(--sum)))}
+  #contact .note{align-items:flex-start;top:auto;bottom:calc(30px + env(safe-area-inset-bottom,0px));flex-direction:column}
   .names ul{display:grid;grid-template-columns:1fr 1fr;gap:42px 30px}
   .names li svg{height:calc(var(--lh)*var(--z));width:calc(var(--lh)*var(--z)/var(--r));--z:clamp(.6,calc(100vw/620px),1.3)}
 }
@@ -372,6 +375,7 @@ const scenes = $$('.scene').map(el => {
   if (film) { s.cfg = JSON.parse(el.dataset.cfg); const b = s.cfg.box; Object.assign(s.cut.style, { left:b[0] * 100 + '%', top:b[1] * 100 + '%', width:(b[2] - b[0]) * 100 + '%', height:(b[3] - b[1]) * 100 + '%' }); stats($('.stats', el), FILMS[id]); }
   return s;
 });
+{ const c = $('#contact'), n = $('.note', c), fit = () => c.style.setProperty('--nh', n.offsetHeight + 'px'); fit(); new ResizeObserver(fit).observe(n); }
 let vw = 0, vh = 0, tall = false, native = false;
 const lite = matchMedia('(hover:none),(max-aspect-ratio:9/10)').matches;
 /* where each section sits; read here once, so that scrolling never has to ask */
