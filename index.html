@@ -45,7 +45,9 @@ img,video{display:block}
 /* top bar */
 nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:0 var(--m);height:60px;font-weight:500;color:var(--cream);transition:color .3s;pointer-events:none}
 nav.on-light{color:var(--ink)}
-nav.solid{background:#fff}
+nav::before{content:"";position:absolute;z-index:-1;inset:12px 0 0;background:#fff;visibility:hidden}nav.solid::before{visibility:visible}
+/* iPhones colour the area around the notch from this strip */
+#tint{position:fixed;z-index:21;top:0;left:0;width:100%;height:12px;pointer-events:none}
 nav a{pointer-events:auto;text-decoration:none;padding:10px 0}
 nav div{display:flex;gap:clamp(18px,2.4vw,34px)}
 nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
@@ -228,6 +230,7 @@ dialog p{color:var(--mute)}
 <symbol id="s-your-t" viewBox="0 0 1000 772.2"><path fill-rule="evenodd" vector-effect="non-scaling-stroke" pathLength="1" d="M84.8 764V442.2L0 8.2H91.5L122.4 249.9L124.9 282.8H127.5L130.6 249.9L160.4 8.2H253L168.1 442.2V764ZM388.2 772.2Q349.6 772.2 327 750.1Q304.4 728 294.3 693.1Q284.3 658.1 284.3 619V153.2Q284.3 115.7 294.3 80.7Q304.4 45.8 327 22.9Q349.6 0 388.2 0Q429.3 0 451.7 22.9Q474 45.8 482.5 80.7Q491 115.7 491 153.2V619Q491 658.1 481.2 693.1Q471.5 728 449.1 750.1Q426.7 772.2 388.2 772.2ZM389.2 664.3Q401 664.3 403.3 650.4Q405.7 636.5 405.7 619V153.2Q405.7 135.2 403.3 121.6Q401 108 389.2 108Q377.9 108 374.8 121.3Q371.7 134.7 371.7 153.2V619Q371.7 639.6 374.8 651.9Q377.9 664.3 389.2 664.3ZM637 772.2Q595.9 772.2 573.8 751.9Q551.7 731.6 543.4 696.7Q535.2 661.7 535.2 619V8.2H620.6V619Q620.6 640.6 623.9 652.4Q627.2 664.3 637 664.3Q646.3 664.3 649.4 652.2Q652.4 640.1 652.4 619V8.2H737.8V619Q737.8 661.7 729.8 696.4Q721.9 731.1 700 751.7Q678.1 772.2 637 772.2ZM787.1 764V8.2H868.4Q928.5 8.2 957.6 63.5Q986.6 118.8 986.6 226.2Q986.6 280.2 977.1 327Q967.6 373.8 947.6 397.9L1000 764H911.6L875.1 435H872.5V764ZM872.5 347.6Q886.4 347.6 893.3 330.3Q900.3 313.1 902.8 286.1Q905.4 259.1 905.4 230.3Q905.4 187.1 899.2 152.7Q893.1 118.3 872.5 118.3Z"/></symbol>
 <symbol id="s-film-t" viewBox="0 0 1000 875"><path fill-rule="evenodd" vector-effect="non-scaling-stroke" pathLength="1" d="M0 875V0H204.8V132.1H98.8V361.9H170.2V494H98.8V875ZM266.7 875V0H365.5V875ZM422.6 875V0H521.4V756H623.8V875ZM684.5 875V0H803L839.3 402.4L841.1 454.8H843.5L845.2 402.4L881.5 0H1000V875H905.4V432.1H903.6L903 452.4L869.6 875H816.1L781.5 452.4L781 432.1H779.2V875Z"/></symbol></svg>
 
+<div id="tint" aria-hidden="true" style="background-color:#1a1918"></div>
 <nav><a href="#top">Elaria Medhat</a><div><a href="#curlit">Films</a><a href="#contact">Contact</a></div></nav>
 
 <main>
@@ -384,7 +387,7 @@ const scenes = $$('.scene').map(el => {
 let vw = 0, vh = 0, tall = false, native = false;
 const lite = matchMedia('(hover:none),(max-aspect-ratio:9/10)').matches;
 /* where each section sits; read here once, so that scrolling never has to ask */
-const spots = () => { for (const s of [...scenes, ...themed]) { const e = s.el || s.e; s.y = e.getBoundingClientRect().top + scrollY; s.h = e.offsetHeight; } };
+const spots = () => { for (const s of [...scenes, ...themed]) { const e = s.el || s.e; s.y = e.getBoundingClientRect().top + scrollY; s.h = e.offsetHeight; if (s.e) s.bg = getComputedStyle(e).backgroundColor; } };
 function measure() {
   scenes.forEach(stop); native = !fine && 'ViewTimeline' in window && !still.matches;
   const st = scenes[0].stage; vw = st.clientWidth; vh = st.clientHeight; tall = vw / vh < .9; const m = parseFloat(getComputedStyle($('nav')).paddingLeft);
@@ -411,7 +414,8 @@ const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
 function tick(now) {
   raf = 0; const dt = Math.min(50, now - last || 16), y = scrollY; last = now; const k = fine ? 1 - Math.exp(-dt / 70) : 1; let busy = false, theme = 'dark';
   mx += (tmx - mx) * .1; my += (tmy - my) * .1; const drift = Math.abs(tmx - mx) + Math.abs(tmy - my) > .002; busy ||= drift;
-  let solid = false; for (const t of themed) if (t.y - y <= 30 && t.y + t.h - y > 30) { theme = t.e.dataset.theme; solid = !t.e.classList.contains('scene'); }
+  let solid = false, bg = tint.bg; for (const t of themed) { if (t.y - y <= 6 && t.y + t.h - y > 6) bg = t.bg; if (t.y - y <= 30 && t.y + t.h - y > 30) { theme = t.e.dataset.theme; solid = !t.e.classList.contains('scene'); } }
+  if (bg !== tint.bg) setTint(bg);
   if (solid !== nav.s) { nav.s = solid; nav.classList.toggle('solid', solid); }
   if (theme !== nav.t) { nav.t = theme; nav.classList.toggle('on-light', theme === 'light'); }
   for (const s of scenes) {
@@ -427,6 +431,9 @@ function tick(now) {
   }
   if (busy) wake();
 }
+/* Safari keeps the first colour it reads from an element, so every change puts a fresh strip in place, and once more when the scrolling has settled */
+const tint = { bg:'', el:$('#tint'), t:0 }, fresh = () => { const n = tint.el.cloneNode(); n.style.backgroundColor = tint.bg; tint.el.replaceWith(n); tint.el = n; };
+function setTint(bg) { tint.bg = bg; fresh(); $('meta[name=theme-color]').content = bg; clearTimeout(tint.t); tint.t = setTimeout(fresh, 300); }
 const nav = $('nav'), themed = $$('[data-theme]').map(e => ({ e }));
 /* paint() writes to the page, or into a recording while rec is set */
 let rec = null;
