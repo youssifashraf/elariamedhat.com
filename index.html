@@ -489,6 +489,8 @@ function play(s, on) {
   if (on && !dlg.open) { if (!v.src) { v.src = `media/${s.id}-loop.mp4`; } if (v.paused) v.play().catch(() => {}); }
   else { v.pause(); if (!s.near || !s.on) try { v.currentTime = 0; } catch {} }
 }
+/* if a film stops with an error (lost connection, tired video chip), load it again, at most 4 times */
+for (const s of scenes) if (s.vid) { let left = 4; s.vid.addEventListener('error', () => { if (!s.vid.src || !left--) return; setTimeout(() => { s.vid.load(); if (s.on && s.near) play(s, true); }, 600); }); }
 addEventListener('scroll', wake, { passive:true }); addEventListener('resize', () => { const st = scenes[0].stage; st.clientWidth === vw && st.clientHeight === vh ? wake() : measure(); }); new ResizeObserver(() => { spots(); wake(); }).observe(document.body); still.addEventListener('change', measure);
 if (fine) addEventListener('pointermove', e => { tmx = e.clientX / innerWidth * 2 - 1; tmy = e.clientY / innerHeight * 2 - 1; wake(); }, { passive:true });
 
