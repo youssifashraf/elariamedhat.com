@@ -19,7 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&display=swap">
-<link rel="preload" as="image" type="image/webp" imagesrcset="media/hero-boss-s.webp 788w, media/hero-boss.webp 1374w" imagesizes="(max-aspect-ratio:9/10) 98vw, 62vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" media="(hover:none),(max-aspect-ratio:9/10)" href="media/hero-boss-m.webp" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" media="(hover:hover) and (min-aspect-ratio:9001/10000)" imagesrcset="media/hero-boss-s.webp 788w, media/hero-boss.webp 1374w" imagesizes="62vw" fetchpriority="high">
 <style>
 *{box-sizing:border-box;margin:0}
 :root{--ink:#1a1918;--cream:#eadcc4;--paper:#fff;--soft:#6b6762;--m:clamp(18px,2.6vw,40px);--ease:cubic-bezier(.2,.75,.15,1)}
@@ -54,7 +55,9 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-
 .front{fill:none;stroke:var(--wd,var(--fg));stroke-width:1.6}
 .shape{position:absolute;border-radius:50%;width:min(74vh,88vw);aspect-ratio:1;left:50%;top:50%;margin:calc(min(74vh,88vw)/-2) 0 0 calc(min(74vh,88vw)/-2);background:var(--shape)}
 .film{position:absolute;transform-origin:0 0}
-.clip{position:absolute;inset:0;background:#111}
+/* the film opens like a slit: two windows slide apart while the film inside stays where it is (only movement, which phones do for free) */
+.clip,.slit,.in{position:absolute;inset:0;overflow:hidden}
+.slit{background:#111}
 .clip video{width:100%;height:100%;object-fit:cover}
 .cut{position:absolute;transition:opacity .55s linear}
 .on .cut{opacity:0}
@@ -106,7 +109,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-
 .fig{position:absolute;inset:0;transform-origin:50% 100%}
 .actor img{position:absolute;inset:auto -10vw 0;margin-inline:auto;height:var(--h,80%);width:auto;max-width:106vw;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%}
 #top .front{stroke-dasharray:1.02;stroke-width:var(--sw,1.6)}
-#top .pair{clip-path:inset(-3px)}
+.intro .pair{clip-path:inset(-3px)}
 #s-elaria path,#s-medhat path,#s-elaria-t path,#s-medhat-t path{vector-effect:none}
 
 /* the companies */
@@ -119,12 +122,15 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-
 .duo{display:flex;align-items:center;gap:.6em}
 
 /* more films */
-.more{padding:clamp(40px,7vw,110px) var(--m) clamp(90px,12vw,170px)}
+.more{overflow:clip;padding:clamp(40px,7vw,110px) var(--m) clamp(90px,12vw,170px)}
 .grid{display:grid;gap:clamp(26px,3vw,46px) clamp(14px,1.6vw,26px)}
 .tile{display:block;width:100%}
-.tile .pic{display:block;position:relative;overflow:hidden;aspect-ratio:16/9;background:#2224;clip-path:inset(0 50%);transition:clip-path 1.1s var(--ease)}
+.tile .pic{display:block;position:relative;overflow:hidden;aspect-ratio:16/9;transform:translateX(50%)}
+.in{background:#2224;transform:translateX(-100%)}
+.pic,.in,.in img{transition:transform 1.1s var(--ease)}
+.in img{transform:translateX(50%)}
 .tile.v .pic{aspect-ratio:9/16}
-.seen .pic{clip-path:inset(0)}
+.seen .pic,.seen .in,.seen .in img{transform:none}
 .tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tile .cap{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-top:12px;line-height:1.35}
 .tile small{display:block;font-size:15px}
@@ -148,10 +154,10 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-
 
 /* last poster */
 #contact{--len:180vh;--len:180svh}
-#contact .back{clip-path:inset(0 100% 0 0)}
+#contact .back{overflow:hidden;transform:translateX(-100%)}
 #contact{--fit:calc(100svh - 262px)}#contact .word{padding-bottom:186px}
 #contact .note{align-items:flex-end;gap:24px}
-#mail{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}
+#mail{margin-top:16px;font-size:16px;letter-spacing:0;text-decoration:none}
 .copy{display:grid;place-items:center;text-align:center;font-size:15px;font-weight:500;color:var(--fg);min-width:92px;height:44px;border:1px solid color-mix(in srgb,var(--fg) 38%,transparent);transition:background .25s,color .25s}
 .copy:hover{background:var(--fg);color:var(--bg)}
 #contact .big{font-size:clamp(20px,2vw,30px);line-height:1.25;letter-spacing:-.01em}
@@ -184,14 +190,14 @@ dialog p{color:var(--mute)}
   .note .arrow{padding:0}
   .shape{top:58%}
   #from,.lg{height:30px}.lg [data-l=mf] svg{height:26px;width:26px}.lg [data-l=curlit] svg{height:25px;width:76px}
-  #top .word{padding-top:max(15svh,127px)}.actor img{max-height:calc(100svh - 132px)}
+  #top .word{padding-top:max(13svh,108px)}.actor img{max-height:calc(100svh - 132px)}
   .actor .fill{width:100%;max-width:none;height:53svh;object-fit:cover}
   #contact .word{padding-bottom:0}#contact .note{align-items:flex-start;top:auto;bottom:calc(30px + env(safe-area-inset-bottom,0px));flex-direction:column}
   .names ul{display:grid;grid-template-columns:1fr 1fr;gap:42px 30px}
   .names li svg{height:calc(var(--lh)*var(--z));width:calc(var(--lh)*var(--z)/var(--r));--z:clamp(.6,calc(100vw/620px),1.3)}
 }
 @media (max-height:480px) and (orientation:landscape){.info.row{gap:20px}.info h3{font-size:18px}.watch{min-height:44px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.tile .pic{clip-path:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.pic,.in,.in img{transform:none!important}}
 </style>
 </head>
 <body class="dark">
@@ -217,14 +223,14 @@ dialog p{color:var(--mute)}
 <nav><a href="#top">Elaria Medhat</a><div><a href="#curlit">Films</a><a href="#contact">Contact</a></div></nav>
 
 <main>
-<section class="scene dark" id="top" data-theme="dark">
+<section class="scene dark intro" id="top" data-theme="dark">
   <div class="stage">
     <h1 class="vh">Elaria Medhat, video editor</h1>
     <div class="word" aria-hidden="true" style="--sum:0.6369;--sumt:1.051"><span class="pair"><svg class="wide" viewBox="0 0 1000 350.7" style="--r:0.3507"><use href="#s-elaria"/></svg><svg class="tall" viewBox="0 0 1000 561.9" style="--r:0.5619"><use href="#s-elaria-t"/></svg></span><span class="pair"><svg class="wide" viewBox="0 0 1000 286.2" style="--r:0.2862"><use href="#s-medhat"/></svg><svg class="tall" viewBox="0 0 1000 489.3" style="--r:0.4893"><use href="#s-medhat-t"/></svg></span></div>
     <div class="cast" aria-hidden="true">
-      <div class="actor now" data-from="HUGO BOSS" data-logo="hugo,boss"><div class="fig" style="--h:85%"><img src="media/hero-boss-s.webp" srcset="media/hero-boss-s.webp 788w, media/hero-boss.webp 1374w" sizes="(max-aspect-ratio:9/10) 98vw, 62vw" width="1374" height="1500" alt="" fetchpriority="high"><img class="rim" src="media/hero-boss-l-s.webp" srcset="media/hero-boss-l-s.webp 788w, media/hero-boss-l.webp 1374w" sizes="(max-aspect-ratio:9/10) 98vw, 62vw" width="1374" height="1500" alt=""><img class="rim" src="media/hero-boss-r-s.webp" srcset="media/hero-boss-r-s.webp 788w, media/hero-boss-r.webp 1374w" sizes="(max-aspect-ratio:9/10) 98vw, 62vw" width="1374" height="1500" alt=""></div></div>
+      <div class="actor now" data-from="HUGO BOSS" data-logo="hugo,boss"><div class="fig" style="--h:85%"><picture><source media="(hover:none),(max-aspect-ratio:9/10)" srcset="media/hero-boss-m.webp"><img src="media/hero-boss-s.webp" srcset="media/hero-boss-s.webp 788w, media/hero-boss.webp 1374w" sizes="62vw" width="1374" height="1500" alt="" fetchpriority="high"></picture><picture><source media="(hover:none),(max-aspect-ratio:9/10)" srcset="media/hero-boss-l-s.webp"><img class="rim" src="media/hero-boss-l-s.webp" srcset="media/hero-boss-l-s.webp 788w, media/hero-boss-l.webp 1374w" sizes="62vw" width="1374" height="1500" alt=""></picture><picture><source media="(hover:none),(max-aspect-ratio:9/10)" srcset="media/hero-boss-r-s.webp"><img class="rim" src="media/hero-boss-r-s.webp" srcset="media/hero-boss-r-s.webp 788w, media/hero-boss-r.webp 1374w" sizes="62vw" width="1374" height="1500" alt=""></picture></div></div>
     </div>
-    <div class="note"><p>Video editor<span id="from">From <span class="lg" role="img" aria-label="HUGO BOSS"><i class="on" data-l="hugo,boss"><svg viewBox="0 0 1000 243.7" style="--r:0.2437;--lh:17px" aria-hidden="true"><use href="#s-hugo"/></svg><svg viewBox="0 0 1000 284.4" style="--r:0.2844;--lh:18px" aria-hidden="true"><use href="#s-boss"/></svg></i></span></span></p><a class="arrow" href="#names" style="text-decoration:none">Films<svg viewBox="0 0 46 14" aria-hidden="true"><path d="M0 7h45M39 1l6 6-6 6"/></svg></a></div>
+    <div class="note"><p><span id="from">From <span class="lg" role="img" aria-label="HUGO BOSS"><i class="on" data-l="hugo,boss"><svg viewBox="0 0 1000 243.7" style="--r:0.2437;--lh:17px" aria-hidden="true"><use href="#s-hugo"/></svg><svg viewBox="0 0 1000 284.4" style="--r:0.2844;--lh:18px" aria-hidden="true"><use href="#s-boss"/></svg></i></span></span></p></div>
   </div>
 </section>
 
@@ -244,21 +250,21 @@ dialog p{color:var(--mute)}
     <h2 class="vh">Curlit</h2>
     <div class="shape"></div>
     <div class="word" aria-hidden="true" style="--sum:0.3279;--sumt:0.984"><svg class="" viewBox="0 0 1000 327.90000000000003" style="--r:0.3279"><use href="#s-curlit"/></svg><svg class="rep" viewBox="0 0 1000 327.90000000000003" style="--r:0.3279"><use href="#s-curlit"/></svg><svg class="rep" viewBox="0 0 1000 327.90000000000003" style="--r:0.3279"><use href="#s-curlit"/></svg></div>
-    <div class="film"><div class="clip"><video muted loop playsinline preload="none" poster="media/curlit-day-start.webp" aria-label="World Photography Day, playing without sound"></video></div><img class="cut" src="media/cut-curlit-s.webp" srcset="media/cut-curlit-s.webp 947w, media/cut-curlit.webp 1652w" sizes="(max-aspect-ratio:9/10) 98vw, 62vw" width="1652" height="1500" alt="" loading="lazy"></div>
+    <div class="film"><div class="clip"><div class="slit"><video muted loop playsinline preload="none" poster="media/curlit-day-start.webp" aria-label="World Photography Day, playing without sound"></video></div></div><img class="cut" src="media/cut-curlit-s.webp" srcset="media/cut-curlit-s.webp 947w, media/cut-curlit.webp 1652w" sizes="62vw" width="1652" height="1500" alt="" loading="lazy"></div>
     <div class="note"><p>Curlit<br><span>World Photography Day</span></p><button class="arrow" data-open="curlit-day">Watch<svg viewBox="0 0 46 14" aria-hidden="true"><path d="M0 7h45M39 1l6 6-6 6"/></svg></button></div>
     <div class="info"><svg class="mark" viewBox="0 0 1000 327.90000000000003" style="--r:0.3279;--lh:40px" aria-hidden="true"><use href="#s-curlit"/></svg><div><h3>World Photography Day</h3><p>Reel, 0:17</p><div class="stats"></div></div><button class="watch" data-open="curlit-day"><i></i>Watch with sound</button></div>
   </div>
 </section>
 <section class="more light" data-theme="light" aria-label="More films for Curlit"><div class="grid g-curlit">
-  <button class="tile" data-open="curlit-alya" data-t="37"><span class="pic"><img src="media/curlit-alya.jpg" alt="" loading="lazy"></span><span class="cap"><span>Talk with Alya, Episode 0<small>Interview, 1:19</small></span></span></button>
-  <button class="tile v" data-open="curlit-moments" data-t="12"><span class="pic"><img src="media/curlit-moments.jpg" alt="" loading="lazy"></span><span class="cap"><span>Memorable client moments<small>Reel, 1:30</small></span></span></button>
+  <button class="tile" data-open="curlit-alya" data-t="37"><span class="pic"><span class="in"><img src="media/curlit-alya.jpg" alt="" loading="lazy"></span></span><span class="cap"><span>Talk with Alya, Episode 0<small>Interview, 1:19</small></span></span></button>
+  <button class="tile v" data-open="curlit-moments" data-t="12"><span class="pic"><span class="in"><img src="media/curlit-moments.jpg" alt="" loading="lazy"></span></span><span class="cap"><span>Memorable client moments<small>Reel, 1:30</small></span></span></button>
 </div></section>
 
 <section class="scene dark" id="boss" data-theme="dark" data-film="boss" data-cfg='{"box":[0.2973,0.1953,0.6874,1],"wide":{"h":1.02,"w":0.6,"x":0.5,"b":1.03},"tall":{"h":0.72,"w":1.04,"x":0.5,"b":1.02}}' style="--len:300vh;--len:300svh;--wt:16svh">
   <div class="stage">
     <h2 class="vh">HUGO BOSS</h2>
     <div class="word" aria-hidden="true" style="--sum:0.5281;--sumt:1.056"><svg class="" viewBox="0 0 1000 243.7" style="--r:0.2437"><use href="#s-hugo"/></svg><svg class="" viewBox="0 0 1000 284.4" style="--r:0.2844"><use href="#s-boss"/></svg><svg class="rep" viewBox="0 0 1000 243.7" style="--r:0.2437"><use href="#s-hugo"/></svg><svg class="rep" viewBox="0 0 1000 284.4" style="--r:0.2844"><use href="#s-boss"/></svg></div>
-    <div class="film"><div class="clip"><video muted loop playsinline preload="none" poster="media/boss-start.webp" aria-label="The chronograph, playing without sound"></video></div><img class="cut" src="media/cut-boss-s.webp" srcset="media/cut-boss-s.webp 741w, media/cut-boss.webp 1292w" sizes="(max-aspect-ratio:9/10) 98vw, 62vw" width="1292" height="1500" alt="" loading="lazy"></div>
+    <div class="film"><div class="clip"><div class="slit"><video muted loop playsinline preload="none" poster="media/boss-start.webp" aria-label="The chronograph, playing without sound"></video></div></div><img class="cut" src="media/cut-boss-s.webp" srcset="media/cut-boss-s.webp 741w, media/cut-boss.webp 1292w" sizes="62vw" width="1292" height="1500" alt="" loading="lazy"></div>
     <div class="note"><p>HUGO BOSS<br><span>The chronograph</span></p><button class="arrow" data-open="boss">Watch<svg viewBox="0 0 46 14" aria-hidden="true"><path d="M0 7h45M39 1l6 6-6 6"/></svg></button></div>
     <div class="info"><svg class="mark" viewBox="0 0 1000 284.4" style="--r:0.2844;--lh:40px" aria-hidden="true"><use href="#s-boss"/></svg><div><h3>The chronograph</h3><p>Ad, 0:37</p><div class="stats"></div></div><button class="watch" data-open="boss"><i></i>Watch with sound</button></div>
   </div>
@@ -269,24 +275,24 @@ dialog p{color:var(--mute)}
     <h2 class="vh">NICHE Magazine</h2>
     <div class="shape"></div>
     <div class="word" aria-hidden="true" style="--sum:0.2191;--sumt:0.876"><svg class="" viewBox="0 0 1000 219.1" style="--r:0.2191"><use href="#s-niche"/></svg><svg class="rep" viewBox="0 0 1000 219.1" style="--r:0.2191"><use href="#s-niche"/></svg><svg class="rep" viewBox="0 0 1000 219.1" style="--r:0.2191"><use href="#s-niche"/></svg><svg class="rep" viewBox="0 0 1000 219.1" style="--r:0.2191"><use href="#s-niche"/></svg></div>
-    <div class="film"><div class="clip"><video muted loop playsinline preload="none" poster="media/niche-awards-start.webp" aria-label="NICHE awards night, playing without sound"></video></div><img class="cut" src="media/cut-niche2-s.webp" srcset="media/cut-niche2-s.webp 597w, media/cut-niche2.webp 1041w" sizes="(max-aspect-ratio:9/10) 98vw, 62vw" width="1041" height="1500" alt="" loading="lazy"></div>
+    <div class="film"><div class="clip"><div class="slit"><video muted loop playsinline preload="none" poster="media/niche-awards-start.webp" aria-label="NICHE awards night, playing without sound"></video></div></div><img class="cut" src="media/cut-niche2-s.webp" srcset="media/cut-niche2-s.webp 597w, media/cut-niche2.webp 1041w" sizes="62vw" width="1041" height="1500" alt="" loading="lazy"></div>
     <div class="note"><p>NICHE Magazine<br><span>NICHE awards night</span></p><button class="arrow" data-open="niche-awards">Watch<svg viewBox="0 0 46 14" aria-hidden="true"><path d="M0 7h45M39 1l6 6-6 6"/></svg></button></div>
     <div class="info"><svg class="mark" viewBox="0 0 1000 219.1" style="--r:0.2191;--lh:40px" aria-hidden="true"><use href="#s-niche"/></svg><div><h3>NICHE awards night</h3><p>Event film, 1:07</p><div class="stats"></div></div><button class="watch" data-open="niche-awards"><i></i>Watch with sound</button></div>
   </div>
 </section>
 <section class="more light" data-theme="light" aria-label="More films for NICHE Magazine"><div class="grid g-niche">
-  <button class="tile" data-open="queen" data-t="77"><span class="pic"><img src="media/queen.jpg" alt="" loading="lazy"></span><span class="cap"><span>Queen of Luxury<small>Event film, 1:30</small></span></span></button>
-  <button class="tile" data-open="niche-conrad" data-t="39"><span class="pic"><img src="media/niche-conrad.jpg" alt="" loading="lazy"></span><span class="cap"><span>An evening at Conrad Cairo<small>Event film, 0:58</small></span><svg viewBox="0 0 1000 141" style="--r:0.141;--lh:13px" aria-hidden="true"><use href="#s-conrad"/></svg></span></button>
-  <button class="tile" data-open="niche-interview" data-t="20"><span class="pic"><img src="media/niche-interview.jpg" alt="" loading="lazy"></span><span class="cap"><span>Dr. Ahmed Maher at Conrad Cairo<small>Interview, 1:33</small></span><svg viewBox="0 0 1000 141" style="--r:0.141;--lh:13px" aria-hidden="true"><use href="#s-conrad"/></svg></span></button>
-  <button class="tile" data-open="niche-sync" data-t="30"><span class="pic"><img src="media/niche-sync.jpg" alt="" loading="lazy"></span><span class="cap"><span>SYNC Summit<small>Event film, 0:36</small></span><svg viewBox="0 0 1000 1003.4000000000001" style="--r:1.0034;--lh:34px" aria-hidden="true"><use href="#s-sync"/></svg></span></button>
-  <button class="tile v" data-open="niche-cis" data-t="26"><span class="pic"><img src="media/niche-cis.jpg" alt="" loading="lazy"></span><span class="cap"><span>Creative Industry Summit<small>Reel, 0:33</small></span><svg viewBox="0 0 1000 668.6" style="--r:0.6686;--lh:34px" aria-hidden="true"><use href="#s-cis"/></svg></span></button>
+  <button class="tile" data-open="queen" data-t="77"><span class="pic"><span class="in"><img src="media/queen.jpg" alt="" loading="lazy"></span></span><span class="cap"><span>Queen of Luxury<small>Event film, 1:30</small></span></span></button>
+  <button class="tile" data-open="niche-conrad" data-t="39"><span class="pic"><span class="in"><img src="media/niche-conrad.jpg" alt="" loading="lazy"></span></span><span class="cap"><span>An evening at Conrad Cairo<small>Event film, 0:58</small></span><svg viewBox="0 0 1000 141" style="--r:0.141;--lh:13px" aria-hidden="true"><use href="#s-conrad"/></svg></span></button>
+  <button class="tile" data-open="niche-interview" data-t="20"><span class="pic"><span class="in"><img src="media/niche-interview.jpg" alt="" loading="lazy"></span></span><span class="cap"><span>Dr. Ahmed Maher at Conrad Cairo<small>Interview, 1:33</small></span><svg viewBox="0 0 1000 141" style="--r:0.141;--lh:13px" aria-hidden="true"><use href="#s-conrad"/></svg></span></button>
+  <button class="tile" data-open="niche-sync" data-t="30"><span class="pic"><span class="in"><img src="media/niche-sync.jpg" alt="" loading="lazy"></span></span><span class="cap"><span>SYNC Summit<small>Event film, 0:36</small></span><svg viewBox="0 0 1000 1003.4000000000001" style="--r:1.0034;--lh:34px" aria-hidden="true"><use href="#s-sync"/></svg></span></button>
+  <button class="tile v" data-open="niche-cis" data-t="26"><span class="pic"><span class="in"><img src="media/niche-cis.jpg" alt="" loading="lazy"></span></span><span class="cap"><span>Creative Industry Summit<small>Reel, 0:33</small></span><svg viewBox="0 0 1000 668.6" style="--r:0.6686;--lh:34px" aria-hidden="true"><use href="#s-cis"/></svg></span></button>
 </div></section>
 
 <section class="scene dark" id="mf" data-theme="dark" data-film="mf-2026" data-cfg='{"box":[0.4248,0.2766,0.7554,0.5849],"wide":{"h":0.88,"w":0.5,"x":0.5,"b":1},"tall":{"h":0.68,"w":0.95,"x":0.5,"b":1},"faces":[[0.56,0.31,0.085]]}' style="--len:300vh;--len:300svh;--bg:#43000f;--mute:#c69a93;--fit:84svh;--wt:14svh">
   <div class="stage">
     <h2 class="vh">MF Entertainment</h2>
     <div class="word" aria-hidden="true" style="--sum:1.007;--sumt:1.007"><svg class="" viewBox="0 0 1000 1006.9999999999999" style="--r:1.007"><use href="#s-mf"/></svg></div>
-    <div class="film"><div class="clip"><video muted loop playsinline preload="none" poster="media/mf-2026-start.webp" aria-label="2026, the year in events, playing without sound"></video></div><img class="cut" src="media/cut-mf-s.webp" srcset="media/cut-mf-s.webp 519w, media/cut-mf.webp 904w" sizes="(max-aspect-ratio:9/10) 98vw, 62vw" width="904" height="1500" alt="" loading="lazy"></div>
+    <div class="film"><div class="clip"><div class="slit"><video muted loop playsinline preload="none" poster="media/mf-2026-start.webp" aria-label="2026, the year in events, playing without sound"></video></div></div><img class="cut" src="media/cut-mf-s.webp" srcset="media/cut-mf-s.webp 519w, media/cut-mf.webp 904w" sizes="62vw" width="904" height="1500" alt="" loading="lazy"></div>
     <div class="note"><p>MF Entertainment<br><span>2026, the year in events</span></p><button class="arrow" data-open="mf-2026">Watch<svg viewBox="0 0 46 14" aria-hidden="true"><path d="M0 7h45M39 1l6 6-6 6"/></svg></button></div>
     <div class="info"><svg class="mark sq" viewBox="0 0 1000 1006.9999999999999" style="--r:1.007;--lh:40px" aria-hidden="true"><use href="#s-mf"/></svg><div><h3>2026, the year in events</h3><p>Recap reel, 1:00</p><div class="stats"></div></div><button class="watch" data-open="mf-2026"><i></i>Watch with sound</button></div>
   </div>
@@ -297,7 +303,7 @@ dialog p{color:var(--mute)}
     <h2 class="vh">Dubai Developments</h2>
     <div class="shape"></div>
     <div class="word" aria-hidden="true" style="--sum:0.261;--sumt:1.044"><svg class="" viewBox="0 0 1000 261" style="--r:0.261"><use href="#s-dubai"/></svg><svg class="rep" viewBox="0 0 1000 261" style="--r:0.261"><use href="#s-dubai"/></svg><svg class="rep" viewBox="0 0 1000 261" style="--r:0.261"><use href="#s-dubai"/></svg><svg class="rep" viewBox="0 0 1000 261" style="--r:0.261"><use href="#s-dubai"/></svg></div>
-    <div class="film"><div class="clip"><video muted loop playsinline preload="none" poster="media/dubai-start.webp" aria-label="Signing event, playing without sound"></video></div><img class="cut" src="media/cut-dubai-s.webp" srcset="media/cut-dubai-s.webp 973w, media/cut-dubai.webp 1555w" sizes="(max-aspect-ratio:9/10) 98vw, 62vw" width="1555" height="1375" alt="" loading="lazy"></div>
+    <div class="film"><div class="clip"><div class="slit"><video muted loop playsinline preload="none" poster="media/dubai-start.webp" aria-label="Signing event, playing without sound"></video></div></div><img class="cut" src="media/cut-dubai-s.webp" srcset="media/cut-dubai-s.webp 973w, media/cut-dubai.webp 1555w" sizes="62vw" width="1555" height="1375" alt="" loading="lazy"></div>
     <div class="note"><p>Dubai Developments<br><span>Signing event</span></p><button class="arrow" data-open="dubai">Watch<svg viewBox="0 0 46 14" aria-hidden="true"><path d="M0 7h45M39 1l6 6-6 6"/></svg></button></div>
     <div class="info"><svg class="mark" viewBox="0 0 1000 261" style="--r:0.261;--lh:40px" aria-hidden="true"><use href="#s-dubai"/></svg><div><h3>Signing event</h3><p>Event film, 0:47</p><div class="stats"></div></div><button class="watch" data-open="dubai"><i></i>Watch with sound</button></div>
   </div>
@@ -308,7 +314,7 @@ dialog p{color:var(--mute)}
   <div class="stage">
     <h2 class="vh">Contact Elaria</h2>
     <div class="word" aria-hidden="true" style="--sum:0.9717;--sumt:1.647"><span class="pair"><svg class="wide" viewBox="0 0 1000 467.6" style="--r:0.4676"><use href="#s-your"/></svg><svg class="tall" viewBox="0 0 1000 772.2" style="--r:0.7722"><use href="#s-your-t"/></svg></span><span class="pair"><svg class="wide" viewBox="0 0 1000 504.09999999999997" style="--r:0.5041"><use href="#s-film"/></svg><svg class="tall" viewBox="0 0 1000 875" style="--r:0.875"><use href="#s-film-t"/></svg></span></div>
-    <div class="note"><p class="big">The next poster can be yours.<br><span id="mail"></span></p><p>Elaria Medhat<br><span>Video editor</span></p></div>
+    <div class="note"><p class="big">The next poster can be yours.<br><a class="watch" id="mail" href="mailto:elariamedhat9@gmail.com">Contact me</a></p><p class="rights">Elaria Medhat, video editor<br><span>© 2026 Elaria Medhat. All rights reserved.</span></p></div>
   </div>
 </section>
 </main>
@@ -326,7 +332,6 @@ dialog p{color:var(--mute)}
    post:     link to the original post
    views, likes, comments, shares: plain numbers
    Anything left empty is simply not shown.                       */
-const EMAIL = 'elariamedhat9@gmail.com';
 const FILMS = {
   'curlit-day':      { title:'World Photography Day',          kind:'Reel',       len:'0:17', logo:'curlit', v:1, platform:'', post:'', views:0, likes:0, comments:0, shares:0 },
   'curlit-alya':     { title:'Talk with Alya, Episode 0',      kind:'Interview',  len:'1:19', logo:'curlit',      platform:'', post:'', views:0, likes:0, comments:0, shares:0 },
@@ -342,7 +347,7 @@ const FILMS = {
   'dubai':           { title:'Signing event',                  kind:'Event film', len:'0:47', logo:'dubai',       platform:'', post:'', views:0, likes:0, comments:0, shares:0 },
 };
 /* -------------------------------------------------------------- */
-const RATIO = {"curlit":0.3279,"cu":1,"hugo":0.2437,"boss":0.2844,"niche":0.2191,"conrad":0.141,"mf":1.007,"dubai":0.261,"cis":0.6686,"sync":1.0034,"elaria":0.3507,"medhat":0.2862,"elaria-t":0.5619,"medhat-t":0.4893,"your":0.4676,"film":0.5041,"your-t":0.7722,"film-t":0.875}, ICON = {"instagram":"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077","tiktok":"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z","youtube":"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z","facebook":"M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"}, HERO = [{"from":"Curlit","logo":"curlit","css":"--h:88%","faces":[[0.3236,0.4013,0.1012],[0.5997,0.3639,0.1196]],"srcset":"media/hero-curlit-s.webp 984w, media/hero-curlit.webp 1716w","sizes":"(max-aspect-ratio:9/10) 98vw, 62vw"},{"from":"MF Entertainment","logo":"mf","css":"--h:96%","faces":[[0.4221,0.151,0.2204]],"srcset":"media/hero-mf-s.webp 576w, media/hero-mf.webp 1005w","sizes":"(max-aspect-ratio:9/10) 98vw, 62vw"},{"from":"NICHE Magazine","logo":"niche","css":"--h:84%","cls":"fill","faces":[[0.3881,0.2686,0.0903],[0.6537,0.2686,0.0903]],"srcset":"media/cut-niche-s.webp 987w, media/cut-niche.webp 1766w","sizes":"(max-aspect-ratio:9/10) 98vw, 62vw"},{"from":"NICHE Magazine","logo":"niche","css":"--h:84%;margin-right:10vw","wide":1,"faces":[[0.6395,0.5507,0.1681]],"srcset":"media/cut-queen-s.webp 989w, media/cut-queen.webp 1761w","sizes":"(max-aspect-ratio:9/10) 98vw, 62vw"}];
+const RATIO = {"curlit":0.3279,"cu":1,"hugo":0.2437,"boss":0.2844,"niche":0.2191,"conrad":0.141,"mf":1.007,"dubai":0.261,"cis":0.6686,"sync":1.0034,"elaria":0.3507,"medhat":0.2862,"elaria-t":0.5619,"medhat-t":0.4893,"your":0.4676,"film":0.5041,"your-t":0.7722,"film-t":0.875}, ICON = {"instagram":"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077","tiktok":"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z","youtube":"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z","facebook":"M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"}, HERO = [{"from":"Curlit","logo":"curlit","css":"--h:88%","faces":[[0.3236,0.4013,0.1012],[0.5997,0.3639,0.1196]],"srcset":"media/hero-curlit-s.webp 984w, media/hero-curlit.webp 1716w","sizes":"62vw","file":"hero-curlit","m":"-m"},{"from":"MF Entertainment","logo":"mf","css":"--h:96%","faces":[[0.4221,0.151,0.2204]],"srcset":"media/hero-mf-s.webp 576w, media/hero-mf.webp 1005w","sizes":"62vw","file":"hero-mf","m":"-m"},{"from":"NICHE Magazine","logo":"niche","css":"--h:84%","cls":"fill","faces":[[0.3881,0.2686,0.0903],[0.6537,0.2686,0.0903]],"srcset":"media/cut-niche-s.webp 987w, media/cut-niche.webp 1766w","sizes":"62vw","file":"cut-niche","m":"-m"},{"from":"NICHE Magazine","logo":"niche","css":"--h:84%;margin-right:0","wide":1,"faces":[[0.6395,0.5507,0.1681]],"srcset":"media/cut-queen-s.webp 989w, media/cut-queen.webp 1761w","sizes":"62vw","file":"cut-queen","m":""}];
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t, ramp = (v, a, b) => clamp((v - a) / (b - a));
 const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
@@ -359,21 +364,20 @@ function stats(el, f) {
   if (NAME[f.platform]) { const ok = /^https:\/\//.test(f.post), a = document.createElement(ok ? 'a' : 'span'); if (ok) { a.href = f.post; a.target = '_blank'; a.rel = 'noopener'; }
     a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[f.platform]}"/></svg>`; a.append(ok ? `See the post on ${NAME[f.platform]}` : NAME[f.platform]); el.append(a); }
 }
-{ const m = $('#mail'); if (EMAIL) { const a = document.createElement('a'); a.href = 'mailto:' + EMAIL; a.textContent = EMAIL; m.append(a);
-  /* some computers have no mail app, so the address can be copied too */
-  const c = document.createElement('button'); c.className = 'copy'; c.type = 'button'; c.textContent = 'Copy'; c.setAttribute('aria-live', 'polite'); m.append(c); let t;
-  c.onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(EMAIL); } catch { const r = document.createRange(); r.selectNodeContents(a); getSelection().removeAllRanges(); getSelection().addRange(r); ok = document.execCommand('copy'); } c.textContent = ok ? 'Copied' : 'Selected'; clearTimeout(t); t = setTimeout(() => c.textContent = 'Copy', 2200); }; } else { m.className = 'todo'; m.textContent = 'Elaria’s email goes here'; } }
-
 /* ---------- scenes ---------- */
 $$('.word').forEach(w => { w.classList.add('back'); const f = w.cloneNode(true); f.classList.replace('back', 'front'); const s = w.parentNode, n = $('.film', s) || $('.cast', s); n ? n.after(f) : w.after(f); });
 const scenes = $$('.scene').map(el => {
   const stage = $('.stage', el), film = $('.film', el), id = el.dataset.film, words = $$('.word', el);
-  const s = { el, stage, film, id, words, lines:words.map(w => [...w.children].filter(c => !c.classList.contains('rep'))), reps:words.map(w => $$('.rep', w)), clip:$('.clip', el), vid:$('video', stage), cut:$('.cut', el), info:$('.info', el), shape:$('.shape', el), note:$('.note', el), cast:$('.cast', el), p:-1, cur:0, q:1 };
+  const s = { el, stage, film, id, words, lines:words.map(w => [...w.children].filter(c => !c.classList.contains('rep'))), reps:words.map(w => $$('.rep', w)), clip:$('.clip', el), slit:$('.slit', el), vid:$('video', stage), cut:$('.cut', el), info:$('.info', el), shape:$('.shape', el), note:$('.note', el), cast:$('.cast', el), p:-1, cur:0, q:1 };
   if (film) { s.cfg = JSON.parse(el.dataset.cfg); const b = s.cfg.box; Object.assign(s.cut.style, { left:b[0] * 100 + '%', top:b[1] * 100 + '%', width:(b[2] - b[0]) * 100 + '%', height:(b[3] - b[1]) * 100 + '%' }); stats($('.stats', el), FILMS[id]); }
   return s;
 });
-let vw = 0, vh = 0, tall = false;
+let vw = 0, vh = 0, tall = false, native = false;
+const lite = matchMedia('(hover:none),(max-aspect-ratio:9/10)').matches;
+/* where each section sits; read here once, so that scrolling never has to ask */
+const spots = () => { for (const s of [...scenes, ...themed]) { const e = s.el || s.e; s.y = e.getBoundingClientRect().top + scrollY; s.h = e.offsetHeight; } };
 function measure() {
+  scenes.forEach(stop); native = !fine && 'ViewTimeline' in window && !still.matches;
   const st = scenes[0].stage; vw = st.clientWidth; vh = st.clientHeight; tall = vw / vh < .9; const m = parseFloat(getComputedStyle($('nav')).paddingLeft);
   for (const s of scenes) if (s.film) {
     const f = FILMS[s.id], R = f.v ? 9 / 16 : s.cfg.ar || 16 / 9, low = vh < 520; let w, h, x, y;
@@ -389,57 +393,89 @@ function measure() {
     s.stay = !!f.v && !tall; s.keep = tall && !f.v; s.sx = x + w / 2 - vw / 2; css(s.film, { left:x, top:y, width:w * k, height:h * k }); s.k = k; s.tx = t.x * vw - x - k * (b[0] + b[2]) / 2 * w; s.ty = t.b * vh - y - k * b[3] * h; s.cx = (b[0] + b[2]) / 2 * 100;
     const g = (s.cfg.faces || []).map(([fx, fy, fr]) => { const r = fr * w * k; return `radial-gradient(${r.toFixed(0)}px ${(r * 1.35).toFixed(0)}px at ${(x + s.tx + k * fx * w).toFixed(0)}px ${(y + s.ty + k * fy * h).toFixed(0)}px,#0000 72%,#000)`; }), m1 = s.words[1].style; m1.maskImage = g.join(','); m1.maskComposite = 'intersect';
   }
-  for (const s of scenes) s.p = -1; wake();
+  spots(); for (const s of scenes) { s.p = -1; s.kf = null; } cancelAnimationFrame(raf); tick(performance.now());
 }
 const css = (e, o) => { for (const k in o) e.style[k] = o[k] == null ? '' : o[k] + 'px'; };
 
 let raf = 0, last = 0, mx = 0, my = 0, tmx = 0, tmy = 0;
 const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
 function tick(now) {
-  raf = 0; const dt = Math.min(50, now - last || 16); last = now; const k = fine ? 1 - Math.exp(-dt / 70) : 1; let busy = false, theme = 'dark';
+  raf = 0; const dt = Math.min(50, now - last || 16), y = scrollY; last = now; const k = fine ? 1 - Math.exp(-dt / 70) : 1; let busy = false, theme = 'dark';
   mx += (tmx - mx) * .1; my += (tmy - my) * .1; const drift = Math.abs(tmx - mx) + Math.abs(tmy - my) > .002; busy ||= drift;
-  let solid = false; for (const e of themed) { const r = e.getBoundingClientRect(); if (r.top <= 30 && r.bottom > 30) { theme = e.dataset.theme; solid = !e.classList.contains('scene'); } }
+  let solid = false; for (const t of themed) if (t.y - y <= 30 && t.y + t.h - y > 30) { theme = t.e.dataset.theme; solid = !t.e.classList.contains('scene'); }
   if (solid !== nav.s) { nav.s = solid; nav.classList.toggle('solid', solid); }
   if (theme !== nav.t) { nav.t = theme; nav.classList.toggle('on-light', theme === 'light'); }
   for (const s of scenes) {
-    const r = s.el.getBoundingClientRect(), far = r.top > vh * 1.02 || r.bottom < 2;
-    if (r.top < vh * 2.2 && r.bottom > -vh && s.vid && !s.vid.src) { s.vid.src = `media/${s.id}-loop.mp4`; s.vid.preload = 'auto'; }
+    const top = s.y - y, bottom = top + s.h, far = top > vh * 1.02 || bottom < 2;
+    if (native) { const soon = top < vh * 1.6 && bottom > -vh * .5; if (soon !== !!s.an) soon ? start(s) : stop(s); }
+    if (top < vh * (lite ? 1.6 : 2.2) && bottom > -vh && s.vid && !s.vid.src) { s.vid.src = `media/${s.id}-loop.mp4`; s.vid.preload = 'auto'; }
     if (far) { if (s.near) { s.near = false; s.el.classList.remove('near'); play(s, false); } continue; }
     if (!s.near) { s.near = true; s.el.classList.add('near'); }
-    const t = clamp(-r.top / (r.height - vh)), q = clamp(r.top / vh);
+    const t = clamp(-top / (s.h - vh)), q = clamp(top / vh);
     s.cur = s.p < 0 ? t : s.cur + (t - s.cur) * k; if (Math.abs(t - s.cur) < .0004) s.cur = t; else busy = true;
     if (s.cur === s.p && q === s.q && !drift) continue;
-    s.p = s.cur; s.q = q; paint(s, s.cur, still.matches ? 0 : q);
+    s.p = s.cur; s.q = q; state(s, s.cur); if (!s.an) paint(s, s.cur, still.matches ? 0 : q);
   }
   if (busy) wake();
 }
-const nav = $('nav'), themed = $$('[data-theme]');
-const move = (e, v) => { e.style.transform = v; };
-function paint(s, p, q) {
-  const rm = still.matches;
+const nav = $('nav'), themed = $$('[data-theme]').map(e => ({ e }));
+/* paint() writes to the page, or into a recording while rec is set */
+let rec = null;
+const set = (e, k, v) => { if (!rec) { e.style[k] = v; return; } let o = rec.get(e); if (!o) rec.set(e, o = {}); (o[k] ||= []).push(String(v)); };
+const move = (e, v) => set(e, 'transform', v);
+/* touch screens: play paint() through once, keep it as keyframes and tie them to the scroll position, so the browser moves everything by itself */
+const nums = v => (v.match(/-?[\d.]+(?![\d.]*d\()/g) || []).map(Number);
+function keep(at, vals) {
+  const N = vals.map(nums), tol = N[0].map((_, c) => { const col = N.map(r => r[c]); return (Math.max(...col) - Math.min(...col)) * .0015 + 1e-6; }), out = [0]; let a = 0;
+  const fits = (a, b) => { for (let i = a + 1; i < b; i++) { const t = (at[i][0] - at[a][0]) / (at[b][0] - at[a][0]); if (N[i].some((v, c) => Math.abs(lerp(N[a][c], N[b][c], t) - v) > tol[c])) return false; } return true; };
+  for (let b = 2; b < vals.length; b++) if (!fits(a, b)) out.push(a = b - 1);
+  out.push(vals.length - 1); return out;
+}
+function record(s) {
+  const a = vh / s.h, at = [[0, 0, 1]], N = 60; for (let i = 0; i <= N; i++) at.push([a + (1 - a) * i / N, i / N, 0]);
+  rec = new Map(); for (const [, p, q] of at) paint(s, p, q); const r = rec; rec = null; s.kf = [];
+  r.forEach((o, e) => { const k = at.map(([offset]) => ({ offset })); let any = false; for (const n in o) { if (o[n].every(v => v === o[n][0])) { e.style[n] = o[n][0]; continue; } any = true; for (const i of keep(at, o[n])) k[i][n] = o[n][i]; } if (any) s.kf.push([e, k.filter(f => Object.keys(f).length > 1)]); });
+}
+function start(s) {
+  try { if (!s.kf) record(s); s.tl ||= new ViewTimeline({ subject:s.el, axis:'block' }); s.an = s.kf.map(([e, k]) => e.animate(k, { timeline:s.tl, rangeStart:'entry 0%', rangeEnd:'contain 100%', fill:'both', easing:'linear' })); }
+  catch { native = false; scenes.forEach(stop); for (const x of scenes) x.p = -1; wake(); }
+}
+function stop(s) { if (s.an) s.an.forEach(a => a.cancel()); s.an = null; }
+/* things that switch on and off */
+const opened = p => still.matches ? (p > .3 ? 1 : 0) : ease(ramp(p, .08, .62));
+const show_ = (e, v) => { v = v ? '' : 'hidden'; if (e.style.visibility !== v) e.style.visibility = v; };
+function state(s, p) {
+  const [back, front] = s.words;
   if (s.film) {
-    const o = ramp(p, .08, .62), e = rm ? (p > .3 ? 1 : 0) : ease(o), on = p > .6, loose = (1 - e) * (rm ? 0 : 1);
-    move(s.film, `translate3d(${(s.tx * (1 - e) + mx * 16 * loose).toFixed(1)}px,${(s.ty * (1 - e) + q * vh * .22 + my * 8 * loose).toFixed(1)}px,0) scale(${(lerp(s.k, 1, e) / s.k).toFixed(5)})`);
-    const c = ramp(o, .12, .92), ce = rm ? e : 1 - (1 - c) ** 2.4; s.clip.style.clipPath = ce >= 1 ? 'none' : `inset(0 ${((100 - s.cx) * (1 - ce)).toFixed(2)}% 0 ${(s.cx * (1 - ce)).toFixed(2)}%)`;
-    words(s, e, q); if (s.shape) { move(s.shape, `translate3d(${(-mx * 26 + (s.stay ? e * s.sx : 0)).toFixed(1)}px,${(-q * vh * .1 - my * 16).toFixed(1)}px,0) scale(${(1 + e * .5).toFixed(3)})`); s.shape.style.opacity = s.stay ? 1 - e * .45 : 1 - e; }
+    const o = ramp(p, .08, .62), e = opened(p), on = p > .6;
+    show_(s.clip, still.matches ? e : o > .12); show_(back, s.keep || e < 1); show_(front, e < (s.keep ? .9 : .8));
     s.el.classList.toggle('moved', o > .06);
     if (on !== s.on) { s.on = on; s.el.classList.toggle('on', on); play(s, on); }
     else if (on && s.vid.paused) play(s, true);
+  } else if (s.cast) { show_(front, still.matches || p < .888); s.el.classList.toggle('moved', p > .12); if (lite && p > .002 && s.hush) s.hush(); }
+}
+function paint(s, p, q) {
+  const rm = still.matches;
+  if (s.film) {
+    const o = ramp(p, .08, .62), e = opened(p), loose = (1 - e) * (rm ? 0 : 1);
+    move(s.film, `translate3d(${(s.tx * (1 - e) + mx * 16 * loose).toFixed(1)}px,${(s.ty * (1 - e) + q * vh * .22 + my * 8 * loose).toFixed(1)}px,0) scale(${(lerp(s.k, 1, e) / s.k).toFixed(5)})`);
+    const c = ramp(o, .12, .92), ce = rm ? e : 1 - (1 - c) ** 2.4, L = s.cx * (1 - ce), R = (100 - s.cx) * (1 - ce);
+    move(s.clip, `translate3d(${L.toFixed(3)}%,0,0)`); move(s.slit, `translate3d(${(-L - R).toFixed(3)}%,0,0)`); move(s.vid, `translate3d(${R.toFixed(3)}%,0,0)`);
+    words(s, e, q); if (s.shape) { move(s.shape, `translate3d(${(-mx * 26 + (s.stay ? e * s.sx : 0)).toFixed(1)}px,${(-q * vh * .1 - my * 16).toFixed(1)}px,0) scale(${(1 + e * .5).toFixed(3)})`); set(s.shape, 'opacity', (s.stay ? 1 - e * .45 : 1 - e).toFixed(4)); }
   } else if (s.cast) {
     const e = rm ? 0 : p; words(s, e * .9, 0); move(s.cast, `translate3d(${(mx * 18).toFixed(1)}px,${(e * vh * .1 + my * 8).toFixed(1)}px,0) scale(${(1 + e * .28).toFixed(4)}) rotateY(${(mx * 5).toFixed(2)}deg) rotateX(${(-my * 2).toFixed(2)}deg)`);
-    s.el.classList.toggle('moved', p > .12);
   } else {
-    const f = rm ? 1 : ramp(p, .15, .85); s.words[0].style.clipPath = `inset(0 ${((1 - f) * 100).toFixed(2)}% 0 0)`;
-    for (const l of s.lines) l.forEach((v, i) => move(v, `translate3d(${((i ? 1 : -1) * q * vw * .16 + mx * (i ? 10 : -10)).toFixed(1)}px,0,0)`));
+    const c = (1 - (rm ? 1 : ramp(p, .15, .85))) * vw; move(s.words[0], `translate3d(${(-c).toFixed(1)}px,0,0)`);
+    s.lines.forEach((l, front) => l.forEach((v, i) => move(v, `translate3d(${((i ? 1 : -1) * q * vw * .16 + mx * (i ? 10 : -10) + (front ? 0 : c)).toFixed(1)}px,0,0)`)));
   }
 }
 /* two lines slide apart; a single word falls back, away from the camera */
 function words(s, e, q) {
   const py = tall ? q * vh * .05 : -q * vh * .055;
   if (s.keep) { s.lines.forEach((l, f) => l.forEach(v => move(v, `translate3d(0,${py.toFixed(1)}px,0)`)));
-    s.reps.forEach((l, f) => l.forEach((v, i) => { move(v, `translate3d(0,${(py + e * vh * .03 * (i + 1)).toFixed(1)}px,0)`); v.style.opacity = 1 - ramp(e, .1, .75); })); s.words[1].style.opacity = 1 - ramp(e, .6, .9); return; }
+    s.reps.forEach((l, f) => l.forEach((v, i) => { move(v, `translate3d(0,${(py + e * vh * .03 * (i + 1)).toFixed(1)}px,0)`); set(v, 'opacity', (1 - ramp(e, .1, .75)).toFixed(4)); })); set(s.words[1], 'opacity', (1 - ramp(e, .6, .9)).toFixed(4)); return; }
   s.lines.forEach((l, front) => {
-    const w = s.words[front]; w.style.opacity = front ? 1 - ramp(e, .5, .8) : 1 - ramp(e, .86, 1); w.style.visibility = e >= 1 ? 'hidden' : '';
+    set(s.words[front], 'opacity', (front ? 1 - ramp(e, .5, .8) : 1 - ramp(e, .86, 1)).toFixed(4));
     if (l.length > 1) l.forEach((v, i) => { const d = i ? 1 : -1; move(v, `translate3d(${(d * e * vw * .92 - mx * 12).toFixed(1)}px,${(py - my * 8).toFixed(1)}px,0) rotateY(${(-d * e * 38).toFixed(2)}deg)`); });
     else for (const v of [l[0], ...s.reps[front]]) move(v, `translate3d(${(-mx * 12).toFixed(1)}px,${(py - my * 8 - e * vh * .34).toFixed(1)}px,${(-e * 260).toFixed(0)}px) rotateX(${(e * 62).toFixed(2)}deg)`);
   });
@@ -449,13 +485,15 @@ function play(s, on) {
   if (on && !dlg.open) { if (!v.src) { v.src = `media/${s.id}-loop.mp4`; } if (v.paused) v.play().catch(() => {}); }
   else { v.pause(); if (!s.near || !s.on) try { v.currentTime = 0; } catch {} }
 }
-addEventListener('scroll', wake, { passive:true }); addEventListener('resize', measure); still.addEventListener('change', measure);
+addEventListener('scroll', wake, { passive:true }); addEventListener('resize', () => { const st = scenes[0].stage; st.clientWidth === vw && st.clientHeight === vh ? wake() : measure(); }); new ResizeObserver(() => { spots(); wake(); }).observe(document.body); still.addEventListener('change', measure);
 if (fine) addEventListener('pointermove', e => { tmx = e.clientX / innerWidth * 2 - 1; tmy = e.clientY / innerHeight * 2 - 1; wake(); }, { passive:true });
 
 /* ---------- opening: people and objects from the films step in and out in depth, and the letter outlines draw themselves over each one ---------- */
 { const s = scenes[0], from = $('#from'), front = s.words[1], IN = 'cubic-bezier(.16,1,.3,1)', first = $('.actor', s.cast), list = [first]; let i = 0, timer, now = first;
-  const letters = s.words.map(w => $$('svg', w)), stroke = () => { for (const v of letters[1]) { const w = v.getBoundingClientRect().width; if (w) v.style.setProperty('--sw', (1600 / w).toFixed(2)); } }; stroke(); addEventListener('resize', stroke);
-  const draw = wait => letters[1].forEach((v, n) => v.animate([{ strokeDashoffset:1.02 }, { strokeDashoffset:0 }], { duration:1700, delay:wait + (n >> 1) * 160, easing:'cubic-bezier(.45,0,.15,1)', fill:'backwards' }));
+  const letters = s.words.map(w => $$('svg', w)), stroke = () => { for (const v of letters[1]) { const w = v.getBoundingClientRect().width; if (w) v.style.setProperty('--sw', (1600 / w).toFixed(2)); } }; stroke(); let sw = innerWidth; addEventListener('resize', () => { if (innerWidth !== sw) { sw = innerWidth; stroke(); } });
+  let lines = []; const draw = wait => { lines = letters[1].map((v, n) => v.animate([{ strokeDashoffset:1.02 }, { strokeDashoffset:0 }], { duration:1700, delay:wait + (n >> 1) * 160, easing:'cubic-bezier(.45,0,.15,1)', fill:'backwards' })); };
+  s.hush = () => { for (const a of lines) a.finish(); lines = []; }; /* touch screens: once scrolling starts, the lines are simply there */
+  setTimeout(() => s.el.classList.remove('intro'), still.matches ? 0 : 2600);
   /* the light on the edges travels from one side of the picture to the other */
   const glow = (a, wait) => { const [l, r] = $$('.rim', a), o = { duration:4600, delay:wait, easing:'cubic-bezier(.4,0,.3,1)', fill:'both' }; if (!r) return; l.animate([{ opacity:0 }, { opacity:1, offset:.16 }, { opacity:.12 }], o); r.animate([{ opacity:0 }, { opacity:.15, offset:.3 }, { opacity:1 }], o); };
   /* company logo in the corner: the old one leaves upwards, the new one follows */
@@ -464,7 +502,7 @@ if (fine) addEventListener('pointermove', e => { tmx = e.clientX / innerWidth * 
   /* keep the drawn lines off the faces */
   const clear = a => { const m = $('img', a), fs = JSON.parse(a.dataset.faces || '[]'), W = m.clientWidth, H = m.clientHeight, k = Math[getComputedStyle(m).objectFit === 'cover' ? 'max' : 'min'](W / m.naturalWidth, H / m.naturalHeight), w = m.naturalWidth * k, h = m.naturalHeight * k, x = m.offsetLeft + (W - w) / 2, y = m.offsetTop + H - h;
     front.style.maskImage = fs.map(([fx, fy, r]) => `radial-gradient(${(r * w).toFixed(0)}px ${(r * w * 1.35).toFixed(0)}px at ${(x + fx * w).toFixed(0)}px ${(y + fy * h).toFixed(0)}px,#0000 74%,#000)`).join(',') || 'none'; front.style.maskComposite = 'intersect'; };
-  const next = () => { clearTimeout(timer); timer = setTimeout(next, 3000); if (!s.near || s.cur > .2 || document.hidden || dlg.open || still.matches || list.length < 2) return;
+  const next = () => { clearTimeout(timer); timer = setTimeout(next, 3000); if (!s.near || s.cur > (lite ? .004 : .2) || document.hidden || dlg.open || still.matches || list.length < 2) return;
     const out = now, a = now = list[++i % list.length], d = i % 2 ? 1 : -1; a.classList.add('now'); say(a); clear(a); drift(a); glow(a, 260); draw(220);
     a.animate([{ transform:`translate3d(${d * 20}vw,9vh,-640px) rotateY(${-d * 32}deg)`, opacity:0 }, { opacity:1, offset:.3 }, { transform:'none', opacity:1 }], { duration:1500, delay:90, easing:IN, fill:'backwards' });
     out.animate([{ transform:'none', opacity:1 }, { opacity:1, offset:.45 }, { transform:`translate3d(${-d * 24}vw,7vh,430px) rotateY(${d * 24}deg)`, opacity:0 }], { duration:720, easing:'cubic-bezier(.55,0,.85,.35)', fill:'forwards' }).finished.then(x => { out.classList.remove('now'); x.cancel(); }).catch(() => {});
@@ -472,12 +510,12 @@ if (fine) addEventListener('pointermove', e => { tmx = e.clientX / innerWidth * 
   if (!still.matches) { /* arrival: letters rise into place, then the first picture comes forward */
     letters.forEach(l => l.forEach((v, n) => v.animate([{ transform:'translateY(104%)' }, { transform:'none' }], { duration:1300, delay:80 + (n >> 1) * 130, easing:IN, fill:'backwards' }))); draw(900);
     first.animate([{ transform:'translate3d(0,26vh,-700px) rotateY(-28deg)', opacity:0 }, { opacity:1, offset:.3 }, { transform:'none', opacity:1 }], { duration:1800, delay:480, easing:IN, fill:'backwards' }); drift(first); glow(first, 900);
-    addEventListener('load', async () => { for (const h of HERO) { if (h.wide && tall) continue; const a = document.createElement('div'), fig = document.createElement('div'), add = f => { const m = new Image(); m.alt = ''; m.sizes = h.sizes; m.srcset = h.srcset.replaceAll('.webp', f + '.webp').replaceAll('-s' + f, f + '-s'); m.className = (f && 'rim ') + (h.cls || ''); m.style.cssText = h.css || ''; fig.append(m); return m.decode(); }; a.className = 'actor'; fig.className = 'fig'; a.dataset.from = h.from; a.dataset.logo = h.logo; if (!$(`[data-l="${h.logo}"]`, box)) box.insertAdjacentHTML('beforeend', `<i data-l="${h.logo}">${logo(h.logo, { curlit:30, niche:21, mf:34 }[h.logo])}</i>`); a.dataset.faces = JSON.stringify(h.faces || []); a.append(fig); try { await Promise.all(['', '-l', '-r'].map(add)); } catch { continue; } s.cast.append(a); list.push(a); if (list.length === 2) timer = setTimeout(next, 1500); } }); } }
+    addEventListener('load', async () => { for (const h of HERO) { if (h.wide && tall) continue; const a = document.createElement('div'), fig = document.createElement('div'), add = f => { const m = new Image(); m.alt = ''; if (lite) m.src = `media/${h.file}${f ? f + '-s' : h.m}.webp`; else { m.sizes = h.sizes; m.srcset = h.srcset.replaceAll('.webp', f + '.webp').replaceAll('-s' + f, f + '-s'); } m.className = (f && 'rim ') + (h.cls || ''); m.style.cssText = h.css || ''; fig.append(m); return m.decode(); }; a.className = 'actor'; fig.className = 'fig'; a.dataset.from = h.from; a.dataset.logo = h.logo; if (!$(`[data-l="${h.logo}"]`, box)) box.insertAdjacentHTML('beforeend', `<i data-l="${h.logo}">${logo(h.logo, { curlit:30, niche:21, mf:34 }[h.logo])}</i>`); a.dataset.faces = JSON.stringify(h.faces || []); a.append(fig); try { await Promise.all(['', '-l', '-r'].map(add)); } catch { continue; } s.cast.append(a); list.push(a); if (list.length === 2) timer = setTimeout(next, 1500); } }); } }
 
 /* ---------- film tiles ---------- */
 { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin:'0px 0px -12% 0px' });
   $$('.tile').forEach(t => { io.observe(t); if (!fine) return; let v, w;
-    t.addEventListener('pointerenter', () => { w = setTimeout(() => { v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.src = `media/${t.dataset.open}.mp4#t=${t.dataset.t || 0}`; v.style.opacity = 0; v.addEventListener('playing', () => { v.style.opacity = 1; }, { once:true }); $('.pic', t).append(v); v.play().catch(() => {}); }, 140); });
+    t.addEventListener('pointerenter', () => { w = setTimeout(() => { v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.src = `media/${t.dataset.open}.mp4#t=${t.dataset.t || 0}`; v.style.opacity = 0; v.addEventListener('playing', () => { v.style.opacity = 1; }, { once:true }); $('.in', t).append(v); v.play().catch(() => {}); }, 140); });
     t.addEventListener('pointerleave', () => { clearTimeout(w); if (v) { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); v = null; } }); }); }
 
 /* ---------- viewer ---------- */
