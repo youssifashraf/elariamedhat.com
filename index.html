@@ -76,9 +76,6 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-
 .note{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:calc(var(--m) + var(--x) + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:flex-end;transition:opacity .3s}
 .note p{line-height:1.35}
 .note p span,.info p,.tile small{color:var(--mute)}
-.arrow{display:flex;align-items:center;gap:14px;padding:8px 0;font-weight:500}
-.arrow svg{width:46px;height:14px;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform .4s var(--ease)}
-.arrow:hover svg{transform:translateX(8px)}
 #from{display:flex;align-items:center;gap:.5em;height:36px}
 .lg{display:grid;align-items:center;height:36px;overflow:clip}
 .lg i{grid-area:1/1;display:flex;align-items:center;gap:7px;color:var(--fg);transform:translateY(105%);opacity:0;transition:transform .9s var(--ease),opacity .35s}
@@ -199,7 +196,6 @@ dialog p{color:var(--mute)}
   .word svg{width:min(calc(100vw - 2*var(--m)),calc(62svh/var(--sumt,var(--sum))))}
   .wide{display:none!important}.tall,.rep{display:block!important}
   .note{bottom:auto;top:66px;align-items:flex-start}
-  .note .arrow{padding:0}
   .shape{top:calc(58% - var(--x)*.58)}
   #from,.lg{height:30px}.lg [data-l=mf] svg{height:26px;width:26px}.lg [data-l=curlit] svg{height:25px;width:76px}
   #top .word{padding-top:max(13svh,108px)}.actor img{max-height:calc(100svh - 132px + var(--x))}
@@ -267,7 +263,7 @@ dialog p{color:var(--mute)}
     <div class="shape"></div>
     <div class="word" aria-hidden="true" style="--sum:0.3279;--sumt:0.984"><svg class="" viewBox="0 0 1000 327.90000000000003" style="--r:0.3279"><use href="#s-curlit"/></svg><svg class="rep" viewBox="0 0 1000 327.90000000000003" style="--r:0.3279"><use href="#s-curlit"/></svg><svg class="rep" viewBox="0 0 1000 327.90000000000003" style="--r:0.3279"><use href="#s-curlit"/></svg></div>
     <div class="film"><div class="clip"><div class="slit"><video muted loop playsinline preload="none" poster="media/curlit-day-start.webp" aria-label="World Photography Day, playing without sound"></video></div></div><img class="cut" src="media/cut-curlit-s.webp" srcset="media/cut-curlit-s.webp 947w, media/cut-curlit.webp 1652w" sizes="62vw" width="1652" height="1500" alt="" loading="lazy"></div>
-    <div class="note"><p>Curlit<br><span>World Photography Day</span></p><button class="arrow" data-open="curlit-day">Watch<svg viewBox="0 0 46 14" aria-hidden="true"><path d="M0 7h45M39 1l6 6-6 6"/></svg></button></div>
+    <div class="note"><p>Curlit<br><span>World Photography Day</span></p></div>
     <div class="info"><svg class="mark" viewBox="0 0 1000 327.90000000000003" style="--r:0.3279;--lh:40px" aria-hidden="true"><use href="#s-curlit"/></svg><div><h3>World Photography Day</h3><p>Reel, 0:17</p><div class="stats"></div></div><button class="watch" data-open="curlit-day"><i></i>Watch with sound</button></div>
   </div>
 </section>
@@ -281,7 +277,7 @@ dialog p{color:var(--mute)}
     <h2 class="vh">HUGO BOSS</h2>
     <div class="word" aria-hidden="true" style="--sum:0.5281;--sumt:1.056"><svg class="" viewBox="0 0 1000 243.7" style="--r:0.2437"><use href="#s-hugo"/></svg><svg class="" viewBox="0 0 1000 284.4" style="--r:0.2844"><use href="#s-boss"/></svg><svg class="rep" viewBox="0 0 1000 243.7" style="--r:0.2437"><use href="#s-hugo"/></svg><svg class="rep" viewBox="0 0 1000 284.4" style="--r:0.2844"><use href="#s-boss"/></svg></div>
     <div class="film"><div class="clip"><div class="slit"><video muted loop playsinline preload="none" poster="media/boss-start.webp" aria-label="The chronograph, playing without sound"></video></div></div><img class="cut" src="media/cut-boss-s.webp" srcset="media/cut-boss-s.webp 741w, media/cut-boss.webp 1292w" sizes="62vw" width="1292" height="1500" alt="" loading="lazy"></div>
-    <div class="note"><p>HUGO BOSS<br><span>The chronograph, spec ad</span></p><button class="arrow" data-open="boss">Watch<svg viewBox="0 0 46 14" aria-hidden="true"><path d="M0 7h45M39 1l6 6-6 6"/></svg></button></div>
+    <div class="note"><p>HUGO BOSS<br><span>The chronograph, spec ad</span></p></div>
     <div class="info"><svg class="mark" viewBox="0 0 1000 284.4" style="--r:0.2844;--lh:40px" aria-hidden="true"><use href="#s-boss"/></svg><div><h3>The chronograph</h3><p>Spec ad, 0:37</p><div class="stats"></div></div><button class="watch" data-open="boss"><i></i>Watch with sound</button></div>
   </div>
 </section>
@@ -292,7 +288,7 @@ dialog p{color:var(--mute)}
     <div class="shape"></div>
     <div class="word" aria-hidden="true" style="--sum:0.2191;--sumt:0.876"><svg class="" viewBox="0 0 1000 219.1" style="--r:0.2191"><use href="#s-niche"/></svg><svg class="rep" viewBox="0 0 1000 219.1" style="--r:0.2191"><use href="#s-niche"/></svg><svg class="rep" viewBox="0 0 1000 219.1" style="--r:0.2191"><use href="#s-niche"/></svg><svg class="rep" viewBox="0 0 1000 219.1" style="--r:0.2191"><use href="#s-niche"/></svg></div>
     <div class="film"><div class="clip"><div class="slit"><video muted loop playsinline preload="none" poster="media/niche-awards-start.webp" aria-label="NICHE awards night, playing without sound"></video></div></div><img class="cut" src="media/cut-niche2-s.webp" srcset="media/cut-niche2-s.webp 597w, media/cut-niche2.webp 1041w" sizes="62vw" width="1041" height="1500" alt="" loading="lazy"></div>
-    <div class="note"><p>NICHE Magazine<br><span>NICHE awards night</span></p><button class="arrow" data-open="niche-awards">Watch<svg viewBox="0 0 46 14" aria-hidden="true"><path d="M0 7h45M39 1l6 6-6 6"/></svg></button></div>
+    <div class="note"><p>NICHE Magazine<br><span>NICHE awards night</span></p></div>
     <div class="info"><svg class="mark" viewBox="0 0 1000 219.1" style="--r:0.2191;--lh:40px" aria-hidden="true"><use href="#s-niche"/></svg><div><h3>NICHE awards night</h3><p>Event film, 1:07</p><div class="stats"></div></div><button class="watch" data-open="niche-awards"><i></i>Watch with sound</button></div>
   </div>
 </section>
@@ -309,7 +305,7 @@ dialog p{color:var(--mute)}
     <h2 class="vh">MF Entertainment</h2>
     <div class="word" aria-hidden="true" style="--sum:1.007;--sumt:1.007"><svg class="" viewBox="0 0 1000 1006.9999999999999" style="--r:1.007"><use href="#s-mf"/></svg></div>
     <div class="film"><div class="clip"><div class="slit"><video muted loop playsinline preload="none" poster="media/mf-2026-start.webp" aria-label="2026, the year in events, playing without sound"></video></div></div><img class="cut" src="media/cut-mf-s.webp" srcset="media/cut-mf-s.webp 519w, media/cut-mf.webp 904w" sizes="62vw" width="904" height="1500" alt="" loading="lazy"></div>
-    <div class="note"><p>MF Entertainment<br><span>2026, the year in events</span></p><button class="arrow" data-open="mf-2026">Watch<svg viewBox="0 0 46 14" aria-hidden="true"><path d="M0 7h45M39 1l6 6-6 6"/></svg></button></div>
+    <div class="note"><p>MF Entertainment<br><span>2026, the year in events</span></p></div>
     <div class="info"><svg class="mark sq" viewBox="0 0 1000 1006.9999999999999" style="--r:1.007;--lh:40px" aria-hidden="true"><use href="#s-mf"/></svg><div><h3>2026, the year in events</h3><p>Recap reel, 1:00</p><div class="stats"></div></div><button class="watch" data-open="mf-2026"><i></i>Watch with sound</button></div>
   </div>
 </section>
@@ -320,7 +316,7 @@ dialog p{color:var(--mute)}
     <div class="shape"></div>
     <div class="word" aria-hidden="true" style="--sum:0.261;--sumt:1.044"><svg class="" viewBox="0 0 1000 261" style="--r:0.261"><use href="#s-dubai"/></svg><svg class="rep" viewBox="0 0 1000 261" style="--r:0.261"><use href="#s-dubai"/></svg><svg class="rep" viewBox="0 0 1000 261" style="--r:0.261"><use href="#s-dubai"/></svg><svg class="rep" viewBox="0 0 1000 261" style="--r:0.261"><use href="#s-dubai"/></svg></div>
     <div class="film"><div class="clip"><div class="slit"><video muted loop playsinline preload="none" poster="media/dubai-start.webp" aria-label="Signing event, playing without sound"></video></div></div><img class="cut" src="media/cut-dubai-s.webp" srcset="media/cut-dubai-s.webp 973w, media/cut-dubai.webp 1555w" sizes="62vw" width="1555" height="1375" alt="" loading="lazy"></div>
-    <div class="note"><p>Dubai Developments<br><span>Signing event</span></p><button class="arrow" data-open="dubai">Watch<svg viewBox="0 0 46 14" aria-hidden="true"><path d="M0 7h45M39 1l6 6-6 6"/></svg></button></div>
+    <div class="note"><p>Dubai Developments<br><span>Signing event</span></p></div>
     <div class="info"><svg class="mark" viewBox="0 0 1000 261" style="--r:0.261;--lh:40px" aria-hidden="true"><use href="#s-dubai"/></svg><div><h3>Signing event</h3><p>Event film, 0:47</p><div class="stats"></div></div><button class="watch" data-open="dubai"><i></i>Watch with sound</button></div>
   </div>
 </section>
